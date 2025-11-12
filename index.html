@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saylani Mass IT Training - Admission Form</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="logo-section">
+        <img src="assets/OIP.jpg" alt="Saylani Logo" class="logo-img">
+        <div class="logo-text">
+          <h1 class="brand-name">Saylani Mass IT Training</h1>
+          <p class="brand-tagline">Free IT Education for Everyone</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="form-wrapper">
+      <div class="form-header">
+        <h2>Admission Form</h2>
+        <p class="form-subtitle">Complete the form below to apply for free IT training</p>
+      </div>
+
+      <form id="admissionForm" class="admission-form" novalidate>
+        
+        <section class="form-section">
+          <h3 class="section-title">Personal Information</h3>
+          
+          <div class="form-group">
+            <label for="fullName" class="form-label">
+              Full Name <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="fullName" 
+              name="fullName" 
+              class="form-input" 
+              placeholder="Enter your full name"
+              required
+            >
+            <span class="helper-text">As it appears on your CNIC</span>
+            <span class="error-message" data-error="fullName"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email" class="form-label">
+                Email Address <span class="required">*</span>
+              </label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="form-input" 
+                placeholder="your.email@example.com"
+                required
+              >
+              <span class="error-message" data-error="email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone" class="form-label">
+                Phone Number <span class="required">*</span>
+              </label>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                class="form-input" 
+                placeholder="03XXXXXXXXX"
+                required
+              >
+              <span class="helper-text">11-digit Pakistani mobile number</span>
+              <span class="error-message" data-error="phone"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cnic" class="form-label">
+              CNIC Number <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="cnic" 
+              name="cnic" 
+              class="form-input" 
+              placeholder="42101-1234567-8"
+              maxlength="15"
+              required
+            >
+            <span class="helper-text">Format: 42101-1234567-8</span>
+            <span class="error-message" data-error="cnic"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="address" class="form-label">
+              Address <span class="required">*</span>
+            </label>
+            <textarea 
+              id="address" 
+              name="address" 
+              class="form-input form-textarea" 
+              rows="3"
+              placeholder="Enter your complete address"
+              required
+            ></textarea>
+            <span class="error-message" data-error="address"></span>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3 class="section-title">Course Selection</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="course" class="form-label">
+                Select Course <span class="required">*</span>
+              </label>
+              <select id="course" name="course" class="form-input" required>
+                <option value="">-- Choose Course --</option>
+                <option value="web-development">Web Development</option>
+                <option value="mobile-app">Mobile App Development</option>
+                <option value="data-science">Data Science</option>
+                <option value="graphic-design">Graphic Design</option>
+                <option value="digital-marketing">Digital Marketing</option>
+                <option value="cyber-security">Cyber Security</option>
+                <option value="cloud-computing">Cloud Computing</option>
+                <option value="ai-ml">AI & Machine Learning</option>
+              </select>
+              <span class="error-message" data-error="course"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="shift" class="form-label">
+                Preferred Shift <span class="required">*</span>
+              </label>
+              <select id="shift" name="shift" class="form-input" required>
+                <option value="">-- Select Shift --</option>
+                <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
+                <option value="evening">Evening (2:00 PM - 5:00 PM)</option>
+                <option value="weekend">Weekend (Sat & Sun)</option>
+              </select>
+              <span class="error-message" data-error="shift"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3 class="section-title">Photo Upload (Optional)</h3>
+
+          <div class="form-group">
+            <label for="photo" class="form-label">Upload Your Photo</label>
+            <div class="file-upload-wrapper">
+              <input 
+                type="file" 
+                id="photo" 
+                name="photo" 
+                class="file-input" 
+                accept="image/*"
+              >
+              <label for="photo" class="file-upload-label">
+                <span class="file-upload-icon">📷</span>
+                <span class="file-upload-text">Choose Photo</span>
+              </label>
+              <span class="helper-text">Max size: 2MB (JPG, PNG)</span>
+            </div>
+            <div id="photoPreview" class="photo-preview"></div>
+            <span class="error-message" data-error="photo"></span>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            Submit Application
+          </button>
+        </div>
+
+        <div id="successMessage" class="success-message" style="display: none;">
+          <div class="success-icon">✅</div>
+          <div class="success-content">
+            <h4>Application Submitted Successfully!</h4>
+            <p>Thank you for applying. We'll contact you soon via email or phone.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <aside class="info-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-header">
+          <div class="sidebar-avatar">SMIT</div>
+          <h3>Saylani Mass IT</h3>
+          <p class="sidebar-tagline">Empowering Through Education</p>
+        </div>
+
+        <div class="sidebar-content">
+
+
+
+          <div class="info-item">
+            <span class="info-icon">👥</span>
+            <div>
+              <strong>Expert Instructors</strong>
+              <p>Industry professionals</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-icon">💼</span>
+            <div>
+              <strong>Job Support</strong>
+              <p>Career assistance</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="popular-courses">
+          <h4>Popular Courses</h4>
+          <ul class="course-list">
+            <li> Web Development</li>
+            <li> Mobile App Development</li>
+            <li> Data Science</li>
+            <li> Graphic Design</li>
+          </ul>
+        </div>
+
+        <div class="contact-info">
+          <h4>Contact Us</h4>
+          <p>📞 +92-300-1234567</p>
+          <p> info@saylani.org</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2024 Saylani Mass IT Training. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
